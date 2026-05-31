@@ -1,9 +1,12 @@
 <?php
 
+// Подключение БД
 require 'db.php';
 
+// Получение соединения
 $pdo = connectDB();
 
+// Получаем все анкеты и связанные языки
 $stmt = $pdo->query("
     SELECT 
         a.*,
@@ -21,6 +24,7 @@ $stmt = $pdo->query("
     ORDER BY a.id DESC
 ");
 
+// Получаем результат запроса
 $applications = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
@@ -29,18 +33,23 @@ $applications = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+
+    <!-- Заголовок страницы -->
     <title>Сохраненные анкеты</title>
 
+    <!-- Подключение стилей -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="container">
 
+    <!-- Заголовок -->
     <h1>Сохраненные анкеты</h1>
 
     <table>
 
+        <!-- Шапка таблицы -->
         <tr>
             <th>ID</th>
             <th>ФИО</th>
@@ -52,6 +61,7 @@ $applications = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <th>Языки</th>
         </tr>
 
+        <!-- Вывод всех анкет -->
         <?php foreach ($applications as $app): ?>
 
             <tr>
@@ -67,16 +77,27 @@ $applications = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <td><?= htmlspecialchars($app['birth_date']) ?></td>
 
                 <td>
+
+                    <!-- Преобразование значения пола -->
                     <?= $app['gender'] === 'male'
                         ? 'Мужской'
                         : 'Женский' ?>
+
                 </td>
 
                 <td>
+
+                    <!-- Сохранение переносов строк -->
                     <?= nl2br(htmlspecialchars($app['biography'])) ?>
+
                 </td>
 
-                <td><?= htmlspecialchars($app['languages']) ?></td>
+                <td>
+
+                    <!-- Список языков -->
+                    <?= htmlspecialchars($app['languages']) ?>
+
+                </td>
 
             </tr>
 
@@ -86,6 +107,7 @@ $applications = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <div class="links">
 
+        <!-- Возврат к форме -->
         <a href="index.php">
             Вернуться к форме
         </a>

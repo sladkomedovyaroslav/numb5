@@ -2,20 +2,26 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+
+    <!-- Заголовок страницы -->
     <title>Лабораторная работа №5</title>
 
+    <!-- Подключение стилей -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="container">
 
+    <!-- Название формы -->
     <h1>Анкета пользователя</h1>
 
+    <!-- Автор работы -->
     <p class="author">
         Выполнил: Сладкомедов Ярослав, ПМИ 23
     </p>
 
+    <!-- Сообщения об успешном сохранении -->
     <?php if (!empty($messages)): ?>
 
         <div class="success">
@@ -30,6 +36,7 @@
 
     <?php endif; ?>
 
+    <!-- Отображение сгенерированного логина и пароля -->
     <?php if (!empty($generatedCredentials)): ?>
 
         <div class="success">
@@ -40,6 +47,7 @@
 
     <?php endif; ?>
 
+    <!-- Форма анкеты -->
     <form action="" method="POST">
 
         <label>ФИО</label>
@@ -47,10 +55,15 @@
         <input
             type="text"
             name="full_name"
+
+            <!-- Подсветка поля при ошибке -->
             class="<?= $errors['full_name'] ? 'error-field' : '' ?>"
+
+            <!-- Значение из cookie -->
             value="<?= htmlspecialchars($_COOKIE['full_name_value'] ?? '') ?>"
         >
 
+        <!-- Сообщение об ошибке -->
         <?php if (!empty($error_messages['full_name'])): ?>
 
             <div class="error-message">
@@ -115,23 +128,33 @@
         <div class="radio-group">
 
             <label>
+
                 <input
                     type="radio"
                     name="gender"
                     value="male"
+
+                    <!-- Автоматическая установка значения -->
                     <?= (!empty($_COOKIE['gender_value']) && $_COOKIE['gender_value'] == 'male') ? 'checked' : '' ?>
                 >
+
                 Мужской
+
             </label>
 
             <label>
+
                 <input
                     type="radio"
                     name="gender"
                     value="female"
+
+                    <!-- Автоматическая установка значения -->
                     <?= (!empty($_COOKIE['gender_value']) && $_COOKIE['gender_value'] == 'female') ? 'checked' : '' ?>
                 >
+
                 Женский
+
             </label>
 
         </div>
@@ -152,6 +175,7 @@
             class="<?= $errors['languages'] ? 'error-field' : '' ?>"
         >
 
+            <!-- Вывод списка языков -->
             <?php foreach ($languages as $language): ?>
 
                 <option value="<?= $language['id'] ?>">
@@ -179,6 +203,7 @@
             rows="6"
         ><?= htmlspecialchars($_COOKIE['biography_value'] ?? '') ?></textarea>
 
+        <!-- Чекбокс согласия -->
         <div class="checkbox">
 
             <label>
@@ -202,20 +227,27 @@
 
         <?php endif; ?>
 
+        <!-- Кнопка зависит от авторизации -->
         <button type="submit">
-            <?= !empty($_SESSION['user_id']) ? 'Обновить данные' : 'Сохранить' ?>
+
+            <?= !empty($_SESSION['user_id'])
+                ? 'Обновить данные'
+                : 'Сохранить' ?>
+
         </button>
 
     </form>
 
     <div class="links">
 
+        <!-- Переход к списку анкет -->
         <a href="view.php">
             Просмотреть анкеты
         </a>
 
         <br><br>
 
+        <!-- Ссылки входа/выхода -->
         <?php if (empty($_SESSION['user_id'])): ?>
 
             <a href="login.php">
